@@ -18,6 +18,11 @@ One NFL team, one clock. Name as many players as you can. Deep cuts buy time. Na
   Suggestions search the whole league, so they never give away who is on the team.
 - **Rarity** (1 to 99) is a rank within each team's pool of how well known a player is *today*:
   curated fame tier, Hall of Fame, Pro Bowls and All-Pros, how recently he played, and whether he's on the roster now.
+- **The pull:** each name rolls up to his rarity like yards gained, then stamps. Feel only: it never changes score or time,
+  and typing the next name cuts it short. Names in a row raise the pitch. All sound is synthesised (`tone()`), with a mute
+  button in the team bar.
+- **My teams** is a collection: every player you name is kept (`t53.col` in browser storage), counted per team.
+- **Return** submits what you typed if it already names someone on the roster; otherwise it takes the top suggestion.
 - **Daily:** same team for everyone each day (All-Time on Sundays). **Challenges:** a link that gives a friend your team,
   mode and the same number of guesses.
 - **Fan percentile** is an estimate from a modeled distribution of fan scores per mode (`MEDIAN`, `SPREAD`).

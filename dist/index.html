@@ -90,7 +90,7 @@ h2{font:800 26px/1.05 var(--display);text-transform:uppercase;letter-spacing:.01
 /* ---------- controls ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:4px;
   border:1px solid var(--rule2);background:transparent;font-weight:700;font-size:16px;letter-spacing:.01em}
-.btn:hover{border-color:var(--chalk)}
+@media (hover:hover){.btn:hover{border-color:var(--chalk)}}
 .btn.gold{border:0;background:var(--down);color:#14120A;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding-inline:28px}
 .btn.gold:hover{background:#FFE15A}
 .btn.small{min-height:44px;padding:8px 14px;font-size:14.5px}
@@ -281,6 +281,68 @@ body.low .clockbar-wrap i{background:var(--bad)}
 .ffcard .mono{width:56px;height:56px;border-radius:50%;overflow:hidden}
 .ffphoto{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 
+/* ---------- the pull: every name is a play that travels its rarity in yards ---------- */
+.pull,.fb.pull{border-left-color:var(--pc)}
+.pull{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 12px 20px;min-height:84px;overflow:hidden}
+.pull .hs{width:48px;height:48px}
+.pull .who{grid-column:2;min-width:0}
+.pull .who b{display:block;font:800 23px/1.05 var(--display);text-transform:uppercase;overflow-wrap:anywhere}
+.pull .who span{font-size:13.5px;color:var(--muted)}
+.pull .yd{grid-column:3;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.pull .yd b{display:block;font:900 44px/.9 var(--display)}
+.pull .yd span{font:800 14px var(--display);letter-spacing:.06em;text-transform:uppercase;opacity:0}
+.pull.land .yd{color:var(--pc)}
+.pull.land .yd span{opacity:1}
+.pull.land .yd b{animation:stamp .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes stamp{0%{transform:scale(1.35)}100%{transform:none}}
+.pull .run{position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--rule2) 0 1px,transparent 1px 10%),rgba(240,236,224,.04)}
+.pull .run i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--yd,0));background:var(--pc);opacity:.75}
+.pull.big{box-shadow:inset 0 0 0 2px var(--pc)}
+.pull.big.land{animation:hitcard .32s ease-out}
+@keyframes hitcard{0%{background:var(--pc)}100%{background:var(--sheet)}}
+body.hot #g-in{border-color:var(--down)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.snd{display:grid;place-items:center;width:48px;border:0;border-left:1px solid var(--rule);background:none;color:var(--muted)}
+.snd svg{width:20px;height:20px}
+.snd[aria-pressed="false"] .on{display:none}.snd[aria-pressed="true"] .off{display:none}
+body.low .clock .v{animation:beat 1s ease-out infinite}
+@keyframes beat{0%{transform:scale(1.08)}30%{transform:none}}
+.clock .v{transform-origin:0 60%}
+.overlay.full{background:var(--night)}
+/* mid-run stamps sit over the team bar, never over the clock, the input or the suggestions */
+.overlay.stamp{place-items:start center;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+.overlay.stamp .t{font-size:36px;padding:7px 26px 8px;max-width:calc(100vw - 24px)}
+.overlay.stamp .t small{font-size:12px;letter-spacing:.2em}
+.g-name small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.roll{text-align:center;padding:20px;width:100%}
+.roll small{display:block;font:600 14px var(--body);color:var(--muted);margin-bottom:8px}
+.roll b{display:block;font:900 clamp(44px,13vw,84px)/.95 var(--display);text-transform:uppercase}
+.roll.set{background:var(--team);color:var(--team-ink);animation:stamp .26s cubic-bezier(.2,.8,.2,1)}
+.roll.set small{color:inherit;opacity:.85}
+
+/* columns never grow past the screen, whatever is inside them */
+.home,.setup,.game,.end{grid-template-columns:minmax(0,1fr)}
+@media (max-width:350px){ .g-top .quit{padding-inline:10px} .g-top .mono{min-width:52px} .snd{width:44px} .cell{padding-inline:8px} .cell .v{font-size:38px} .down .dn{font-size:17px} .inrow .btn.gold{min-width:84px;padding-inline:18px} }
+
+/* what this run got you, and the next thing in reach */
+.goal{font:800 21px/1.15 var(--display);margin-top:4px}
+.colline{grid-column:1/-1;padding:0 16px 16px;font-size:14px;color:var(--muted)}
+.colline b{color:var(--chalk)}
+.cbar{position:relative;height:6px;margin-top:8px;background:rgba(240,236,224,.10);overflow:hidden}
+.cbar i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--f,0));background:var(--chalk)}
+.cbar i.nu{background:var(--down)}
+.endbtns .wide{font:900 23px var(--display);letter-spacing:.06em;text-transform:uppercase;min-height:58px}
+.statline{margin:4px 0 -10px;background:none;border:0;min-height:44px;color:var(--muted);font-size:15px}
+.statline b{color:var(--chalk)}
+
+/* my teams */
+.bestlist{align-items:start}
+.bestrow{flex-wrap:wrap;width:100%}
+.bestrow .nm small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.bestrow .cbar{flex-basis:100%;margin:2px 0 4px}
+.teamopen{display:grid;gap:10px;padding:10px 6px 14px}
+.teamopen .chips{max-height:300px;overflow:auto}
+
 /* ---------- simplified layout ---------- */
 .teamrow{display:flex;gap:8px}
 .selectwrap{flex:1;min-width:0;position:relative;display:flex;align-items:center;gap:4px;min-height:54px;padding-left:6px;border:1px solid var(--rule2);border-radius:4px;background:var(--sheet-solid)}
@@ -362,7 +424,7 @@ body.playing .app{padding-top:12px}
   <header class="top">
     <button type="button" class="brand" id="nav-home" aria-label="THE 53 home"><span data-logo></span></button>
     <nav class="top-links">
-      <button type="button" class="link" id="nav-best">Best</button>
+      <button type="button" class="link" id="nav-best">My teams</button>
       <button type="button" class="link" id="nav-how">How to play</button>
     </nav>
   </header>
@@ -385,6 +447,7 @@ body.playing .app{padding-top:12px}
         <button type="button" class="btn gold" id="h-play">Play</button>
         <button type="button" class="btn" id="h-daily">Daily</button>
       </div>
+      <button type="button" class="statline" id="h-stat" hidden></button>
     </div>
 
 
@@ -443,6 +506,7 @@ body.playing .app{padding-top:12px}
     <div class="g-top">
       <span class="mono" id="g-mono">?</span>
       <div class="g-name"><b id="g-team">Team</b><small id="g-mode">Current · Easy</small></div>
+      <button type="button" class="snd" id="g-snd" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
       <button type="button" class="btn small quit" id="g-quit">End run</button>
     </div>
     <div class="board">
@@ -464,7 +528,8 @@ body.playing .app{padding-top:12px}
       </div>
       <div class="sug" id="g-sug" role="listbox" hidden></div>
     </form>
-    <div class="fb" id="g-fb" aria-live="polite"></div>
+    <div class="fb" id="g-fb"></div>
+    <div class="sr" id="g-say" aria-live="polite"></div>
     <div class="pos" id="g-pos" aria-label="Named by position"></div>
     <div class="chips" id="g-chips"></div>
   </section>
@@ -474,21 +539,22 @@ body.playing .app{padding-top:12px}
     <div class="panel result">
       <div class="final"><span class="why" id="e-why"></span><span class="eyebrow" id="e-team"></span></div>
       <div class="big" id="e-count">0</div>
-      <div class="meta"><div class="tierpill" id="e-tier">Casual</div><div class="of" id="e-of">players named</div></div>
+      <div class="meta"><div class="tierpill" id="e-tier">Casual</div><div class="of" id="e-of">players named</div><div class="goal" id="e-goal"></div></div>
       <div class="pct">
         <div class="head"><span>vs other fans (estimate)</span><b id="e-pct">Top 50%</b></div>
         <div class="pctbar"><i id="e-pctmark" style="left:50%"></i></div>
         <div class="scale"><span>CASUAL</span><span>FAN</span><span>BALL KNOWER</span><span>GOAT</span></div>
       </div>
+      <div class="colline" id="e-col"></div>
     </div>
 
     <div class="panel verdict" id="e-verdict" hidden></div>
     <div class="endbtns">
-      <button type="button" class="btn gold" id="e-share">Share</button>
+      <button type="button" class="btn gold wide" id="e-again">Next team</button>
+      <button type="button" class="btn" id="e-share">Share</button>
       <button type="button" class="btn" id="e-copy">Challenge</button>
-      <button type="button" class="btn" id="e-again">Next team</button>
+      <button type="button" class="btn" id="e-hard" hidden>Same team on Hard</button>
       <button type="button" class="btn" id="e-new">Pick team</button>
-      <button type="button" class="btn gold wide" id="e-hard" hidden>Try Hard · same team</button>
     </div>
     <p class="note" id="e-codeline"></p>
     <div class="panel ffcard"><span class="mono" id="e-ffmono">FF</span><div><div class="eyebrow" id="e-ffhead">Fan favorite</div><b id="e-ff"></b><p id="e-ffnote"></p></div></div>
@@ -512,7 +578,7 @@ body.playing .app{padding-top:12px}
 
   <!-- BEST -->
   <section id="s-best" class="setup" hidden>
-    <div class="pickline"><h2>My best by team</h2></div>
+    <div class="pickline"><h2>My teams</h2></div>
     <div class="setrow">
       <div class="seg" role="group" aria-label="Roster">
         <button type="button" id="b-current" aria-pressed="true">Current</button>
@@ -719,6 +785,46 @@ function markPlayed(era,diff,team){ playedToday(era,diff,team); PLAYED.runs[best
 function openTeams(era,diff){ return TEAMS.filter(function(t){ return !playedToday(era,diff,t.id); }); }
 function randomOpen(era,diff,avoid){ var o=openTeams(era,diff).filter(function(t){ return t.id!==avoid; }); if(!o.length) o=openTeams(era,diff); return o.length ? o[Math.floor(Math.random()*o.length)].id : null; }
 
+/* Collection: every player you have ever named, kept per roster and team. */
+var COL=store.get("col",{current:{},alltime:{}});
+function collected(era,team){ return (COL[era]||{})[team]||[]; }
+function collect(era,team,list){
+  var have=collected(era,team).slice(), seen={}, fresh=0; have.forEach(function(k){ seen[k]=1; });
+  list.forEach(function(p){ var k=p.keys[0]; if(!seen[k]){ seen[k]=1; have.push(k); fresh++; } });
+  COL[era]=COL[era]||{}; COL[era][team]=have; store.set("col",COL); return fresh;
+}
+/* Players on this week's roster you have named. Someone who has since left the team stops counting. */
+function haveCount(era,t){
+  var mine=collected(era,t.id); if(!mine.length) return 0;
+  if(era!=="current") return mine.length;
+  var on={}; getPool(t,era).list.forEach(function(p){ on[p.keys[0]]=1; });
+  return mine.filter(function(k){ return on[k]; }).length;
+}
+/* Days in a row with at least one run. */
+function dayStreak(){ var d=store.get("days",null), n=dayNumber(); return d && d.last>=n-1 ? d.n : 0; }
+function markDay(){ var n=dayNumber(), d=store.get("days",null); if(d && d.last===n) return; store.set("days",{last:n, n:(d && d.last===n-1 ? d.n : 0)+1}); }
+
+/* ---------------- sound: synthesised, no files to download ---------------- */
+var SND={on:store.get("sound",true), ctx:null, out:null};
+function wakeSound(){
+  if(!SND.on) return;
+  try{
+    if(!SND.ctx){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+      SND.ctx=new C(); SND.out=SND.ctx.createGain(); SND.out.gain.value=.22; SND.out.connect(SND.ctx.destination); }
+    if(SND.ctx.state==="suspended") SND.ctx.resume();
+  }catch(e){}
+}
+function tone(f,dur,vol,delay,type){
+  if(!SND.on || !SND.ctx || SND.ctx.state!=="running") return;
+  var c=SND.ctx, t=c.currentTime+(delay||0), o=c.createOscillator(), g=c.createGain();
+  o.type=type||"triangle"; o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.008); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(SND.out); o.start(t); o.stop(t+dur+.03);
+}
+var SCALE=[0,2,4,7,9,12,14,16,19,21,24];                                  /* major pentatonic, so any run of names sounds good */
+function note(i){ return 330*Math.pow(2,SCALE[Math.max(0,Math.min(SCALE.length-1,i))]/12); }
+function buzz(p){ if(!SND.on) return; try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+
 /* ======================================================================================
    UI
    ====================================================================================== */
@@ -778,6 +884,7 @@ function loadAllTime(){
   });
   return allTimeLoading;
 }
+function calm(){ return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
 /* ---------- setup ---------- */
 function renderRules(){
@@ -827,11 +934,12 @@ $("era-alltime").onclick=function(){ setEra("alltime"); loadAllTime().then(rende
 $("diff-easy").onclick=function(){ setDiff("easy"); renderPicked(); };
 $("diff-hard").onclick=function(){ setDiff("hard"); renderPicked(); };
 $("teams").addEventListener("change",function(){ state.team=this.value||null; renderTeams(); renderPicked(); });
-$("t-start").onclick=function(){ var id=state.team || randomOpen(state.era,state.diff); if(id) startRun({team:id, era:state.era, diff:state.diff}); };
+$("t-start").onclick=function(){ wakeSound(); var id=state.team || randomOpen(state.era,state.diff); if(id) startRun({team:id, era:state.era, diff:state.diff, roll:!state.team}); };
 
 /* ---------- run ---------- */
 function startRun(opts){
   var team=teamById(opts.team); if(!team) return;
+  wakeSound();
   if(opts.era==="alltime" && !window.T53_ALL){
     $("t-start").disabled=true; $("t-start").textContent="Loading rosters…";
     loadAllTime().then(function(){ $("t-start").textContent="Start"; $("t-start").disabled=false; startRun(opts); },
@@ -841,28 +949,48 @@ function startRun(opts){
   var pool=getPool(team, opts.era); loadPhotos(pool);
   if(opts.era==="current") loadAllCurrentPhotos();
   G={team:team, era:opts.era, diff:opts.diff, pool:pool, named:{}, list:[], attempts:0, t:DIFF[opts.diff].start,
-     earned:0, over:false, last:0, raf:0, tier:0, challenge:opts.challenge||null, daily:opts.daily||null, started:false};
+     earned:0, over:false, last:0, raf:0, tier:0, challenge:opts.challenge||null, daily:opts.daily||null, started:false,
+     chain:0, lastSec:0, best:(BEST[bestKey(opts.era,opts.diff,team.id)]||{n:0}).n};
   setTeamColors(team); monoFor($("g-mono"),team);
   $("g-team").textContent=team.city+" "+team.name;
-  $("g-mode").textContent=(opts.era==="current"?"Current":"All-Time")+" · "+(opts.diff==="easy"?"Easy":"Hard")+" · "+pool.list.length.toLocaleString()+" players"+(G.daily?" · Daily #"+G.daily:"");
+  $("g-mode").textContent=(opts.era==="current"?"Current":"All-Time")+" · "+(opts.diff==="easy"?"Easy":"Hard")+(G.daily?" · Daily #"+G.daily:"");
   $("g-count").textContent="0"; $("g-chips").innerHTML=""; $("g-in").value=""; hideSug();
-  $("g-in").placeholder = opts.diff==="easy" ? "Type a player" : "Type a player (no hints)";
+  $("g-in").placeholder="Type a player"; document.body.classList.remove("hot","low"); stopPull(); $("g-say").textContent="";
   setFb("Last names count. Deep cuts buy the most time.","");
   document.body.dataset.heat="0";
   renderClock(); renderTier(false); renderChal(); renderPos();
   show("s-game"); document.body.classList.add("playing");
   $("g-in").focus();
   $("g-face").hidden=true; G.face=null; G.faceQ=null;
-  countdown(function(){ G.started=true; G.lastHit=performance.now(); G.last=performance.now(); G.raf=requestAnimationFrame(tick); $("g-in").focus(); });
+  (opts.roll ? rollTeam : countdown)(function(){ G.started=true; G.lastHit=performance.now(); G.last=performance.now(); G.raf=requestAnimationFrame(tick); $("g-in").focus(); });
+}
+/* Random team: names flick past, slow down, and land on yours. */
+function rollTeam(done){
+  var ov=$("ov"), me=G, i=0, steps=13;
+  function land(){
+    ov.innerHTML='<div class="roll set"><small>Your team</small><b>'+esc(me.team.city)+'<br>'+esc(me.team.name)+'</b></div>';
+    tone(note(5),.35,.7); tone(note(7),.45,.6,.07); buzz(25);
+    setTimeout(function(){ if(G!==me || me.over) return; ov.className="overlay"; ov.hidden=true; done(); }, calm()?900:850);
+  }
+  clearTimeout(tierUp._t); ov.className="overlay full"; ov.hidden=false;
+  if(calm()){ land(); return; }
+  (function step(){
+    if(G!==me || me.over){ ov.className="overlay"; ov.hidden=true; return; }
+    if(i>=steps){ land(); return; }
+    var t; do{ t=TEAMS[Math.floor(Math.random()*32)]; }while(t.id===me.team.id);
+    ov.innerHTML='<div class="roll"><small>Your team</small><b>'+esc(t.city)+'<br>'+esc(t.name)+'</b></div>';
+    tone(note(1),.04,.25,0,"square"); i++; setTimeout(step, 34+i*i*.75);
+  })();
 }
 function countdown(done){
   var ov=$("ov"), n=3;
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ done(); return; }
+  clearTimeout(tierUp._t); ov.className="overlay";
+  if(calm()){ done(); return; }
   ov.hidden=false;
   (function step(){
     if(!G || G.over){ ov.hidden=true; return; }
-    if(n===0){ ov.innerHTML='<div class="t">GO</div>'; setTimeout(function(){ ov.hidden=true; },420); done(); return; }
-    ov.innerHTML='<div class="n">'+n+'</div>'; n--; setTimeout(step,560);
+    if(n===0){ ov.innerHTML='<div class="t">GO</div>'; clearTimeout(tierUp._t); tierUp._t=setTimeout(function(){ ov.hidden=true; },420); tone(note(7),.3,.7); done(); return; }
+    ov.innerHTML='<div class="n">'+n+'</div>'; tone(note(2),.12,.5); n--; setTimeout(step,430);
   })();
 }
 function tick(now){
@@ -871,30 +999,39 @@ function tick(now){
   G.t-=dt;
   if(G.t<=0){ G.t=0; renderClock(); endRun("time"); return; }
   if(DIFF[G.diff].faceHint && G.era==="current" && !G.face && Array.isArray(G.pool.imgs) && now-G.lastHit>STUCK_MS) nextFace(false);
+  /* last ten seconds: a tick each second, higher in the last five */
+  var sec=Math.ceil(G.t); if(sec!==G.lastSec){ if(sec<=10 && sec<G.lastSec) tone(sec<=5?880:587,.07,sec<=5?.5:.28,0,"square"); G.lastSec=sec; }
+  if(G.chain && now-G.lastHit>STUCK_MS) setChain(0);
   renderClock();
   G.raf=requestAnimationFrame(tick);
 }
+/* a chain is names in a row with no miss and no gap over 6 seconds; it only changes the sound and the glow */
+function setChain(n){ G.chain=n; document.body.classList.toggle("hot", n>=5); }
 function renderClock(){
   var R={start:DIFF[G.diff].start, cap:capFor(G.era,G.diff)};
-  $("g-clock").textContent=G.t.toFixed(1);
+  $("g-clock").textContent=G.t>=100?String(Math.ceil(G.t)):G.t.toFixed(1);
   $("g-clockbar").style.width=Math.min(100,G.t/Math.max(R.start,R.cap*0.75)*100)+"%";
   $("g-clockcell").classList.toggle("low", G.t<=5); document.body.classList.toggle("low", G.t<=5);
 }
 function delta(v){
   var d=$("g-delta"); d.textContent=(v>0?"+":"−")+Math.abs(v)+"s"; d.className="delta "+(v>0?"up":"down"); void d.offsetWidth;
 }
-function setFb(html, kind){ var f=$("g-fb"); f.innerHTML=html; f.className="fb"+(kind?" "+kind:""); }
+function setFb(html, kind){ stopPull(); var f=$("g-fb"); f.innerHTML='<span class="fbt">'+html+'</span>'; f.className="fb"+(kind?" "+kind:""); if(kind) $("g-say").textContent=f.textContent; }
 function renderTier(announce){
   var n=G.list.length, i=tierIdx(n);
   $("g-tier").textContent=TIERS[i][1];
   if(i<TIERS.length-1){ var lo=TIERS[i][0], hi=TIERS[i+1][0]; $("g-next").textContent=(hi-n)+" to "+TIERS[i+1][1]; $("g-tierbar").style.width=((n-lo)/(hi-lo)*100)+"%";
     document.documentElement.style.setProperty("--togo", hi-n); }
   else { $("g-next").textContent="A full 53"; $("g-tierbar").style.width="100%"; }
+  var toBest = G.best>=3 && n<=G.best ? G.best+1-n : 0;
+  if(toBest && (i>=TIERS.length-1 || toBest<=TIERS[i+1][0]-n)) $("g-next").textContent=toBest+" to new best";
   document.body.dataset.heat=String(i);
-  if(announce && i>G.tier){ tierUp(TIERS[i][1]); confetti(i>=4?120:70); }
+  if(announce && i>G.tier){ tierUp(TIERS[i][1],"Tier up"); confetti(i>=4?120:70); fanfare(); }
+  else if(announce && G.best>=3 && n===G.best+1){ tierUp(n+" named","New best"); confetti(60); fanfare(); }
   G.tier=Math.max(G.tier,i);
 }
-function tierUp(name){ var ov=$("ov"); ov.innerHTML='<div class="t"><small>TIER UP</small>'+esc(name)+'</div>'; ov.hidden=false; clearTimeout(tierUp._t); tierUp._t=setTimeout(function(){ ov.hidden=true; },1500); }
+function fanfare(){ [3,5,7,10].forEach(function(k,i){ tone(note(k),.32,.6,.12+i*.075); }); buzz([20,40,20,40,60]); }
+function tierUp(name,label){ var ov=$("ov"); ov.className="overlay stamp"; ov.innerHTML='<div class="t"><small>'+esc(label.toUpperCase())+'</small>'+esc(name)+'</div>'; ov.hidden=false; clearTimeout(tierUp._t); tierUp._t=setTimeout(function(){ ov.hidden=true; },1500); }
 function renderChal(){
   var c=G.challenge, el=$("g-chal");
   if(!c){ el.hidden=true; return; }
@@ -920,8 +1057,8 @@ function renderPos(){
   if(G.diff!=="easy"){ box.hidden=true; return; }
   box.hidden=false; box.innerHTML=posHTML(G.pool, G.list);
 }
-function chipHTML(p, isNew, photos){
-  var b=bandOf(p.r);
+function chipHTML(p, isNew, photos, era){
+  var b=bandOf(p.r,era);
   return '<span class="chip'+(p.fan?' fan':'')+(isNew?' new':'')+'">'+(photos?photoHTML(p,"av"):"")+esc(p.name)+' <small class="c'+(p.fan?4:b)+'">'+(p.fan?'FAN FAV':(p.pos?esc(p.pos)+' · ':'')+p.r)+'</small></span>';
 }
 
@@ -948,6 +1085,38 @@ function nextFace(skip){
 $("g-faceskip").onclick=function(){ nextFace(true); $("g-in").focus(); };
 var STUCK_MS=6000;
 function hideFace(){ var box=$("g-face"); box.hidden=true; if(G && G.face){ if(G.faceQ && !G.named[G.face.i]) G.faceQ.push(G.face); G.face=null; } }
+/* The payoff for a name: his rarity rolls up like yards gained, then stamps. The input is live the whole time,
+   and a new name cuts the last one short. Deeper pulls travel further, take a beat longer and land harder. */
+var pullRaf=0;
+function stopPull(){ cancelAnimationFrame(pullRaf); }
+function showPull(p, bonus, how){
+  stopPull();
+  var b=p.fan?4:bandOf(p.r), f=$("g-fb"), label=p.fan?"Fan favorite":BAND_NAME[b];
+  var pic=showPhotos()?photoHTML(p,"hs"):"";
+  f.className="fb pull"+(b>=3?" big":""); f.style.setProperty("--pc","var(--r"+b+")"); f.style.setProperty("--yd",0);
+  f.innerHTML=pic+'<div class="who"><b>'+esc(p.name)+'</b><span>'+(p.pos?esc(p.pos)+' · ':'')+'+'+bonus+'s'+(G.chain>=3?' · '+G.chain+' straight':'')+(how==="fuzzy"?' · close enough':'')+'</span></div>'
+    +'<div class="yd"><b>0</b><span>'+label+'</span></div><div class="run"><i></i></div>';
+  $("g-say").textContent=p.name+", "+label+", rarity "+p.r+", plus "+bonus+" seconds.";
+  var num=f.querySelector(".yd b"), base=Math.min(6,Math.floor(G.chain/2));
+  tone(note(base),.14,.55); buzz(b>=3?18:8);
+  function land(){
+    num.textContent=p.r; f.style.setProperty("--yd",p.r/100); f.classList.add("land");
+    if(b===1) tone(note(base+2),.18,.45);
+    if(b===2){ tone(note(base+2),.2,.5); tone(note(base+4),.28,.5,.05); }
+    if(b>=3){ [2,4,b===4?6:5].forEach(function(k,i){ tone(note(base+k),.4,.6,i*.055); }); buzz(b===4?[15,30,45]:30); }
+    if(p.fan){ tierUp(p.name,"Fan favorite"); confetti(110); fanfare(); }
+    else if(b===4) confetti(36);
+  }
+  if(calm()){ land(); return; }
+  var t0=performance.now(), dur=140+p.r*6, tens=0;
+  (function roll(now){
+    var k=Math.min(1,Math.max(0,(now-t0)/dur)), e=1-Math.pow(1-k,2.2), v=Math.round(p.r*e);
+    if(k>=1){ land(); return; }
+    num.textContent=v; f.style.setProperty("--yd",v/100);
+    if(Math.floor(v/10)>tens){ tens=Math.floor(v/10); tone(260+tens*46,.03,.2,0,"square"); }
+    pullRaf=requestAnimationFrame(roll);
+  })(t0);
+}
 function submit(raw){
   if(!G || G.over) return;
   if(!G.started){ return; }
@@ -965,19 +1134,15 @@ function submit(raw){
     if(bonus){ G.t=Math.min(capFor(G.era,G.diff), G.t+bonus); G.earned+=bonus; delta(bonus); }
     var c=$("g-count"); c.textContent=G.list.length; c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
     inp.classList.add("ok"); setTimeout(function(){ inp.classList.remove("ok"); },380);
-    var b=bandOf(p.r);
-    var msg = (p.fan ? '<b>FAN FAVORITE: '+esc(p.name)+'.</b> ' : '<b>'+esc(p.name)+'</b>'+(p.pos?' · '+esc(p.pos):'')+' ');
-    msg+='<span class="rr c'+(p.fan?4:b)+'">'+(p.fan?'FAN FAV':BAND_NAME[b].toUpperCase()+' '+p.r)+'</span>';
-    msg+=' +'+bonus+'s';
-    if(res.how==="fuzzy") msg+=' <span style="color:var(--muted)">(close enough)</span>';
-    setFb((showPhotos()?photoHTML(p,"hs"):"")+'<span class="fbt">'+msg+'</span>',"good");
+    var gap=performance.now()-G.lastHit; setChain(gap<=STUCK_MS ? G.chain+1 : 1);
+    showPull(p,bonus,res.how);
     $("g-chips").insertAdjacentHTML("afterbegin", chipHTML(p,true,showPhotos()));
-    if(p.fan) confetti(80);
     renderTier(true); renderPos(); queueField();
     G.lastHit=performance.now(); hideFace();
     if(G.list.length>=G.pool.list.length){ endRun("complete"); return; }
   } else {
     var pen = res.type==="repeat" ? D.repeat : D.wrong;
+    setChain(0); tone(156,.16,.5,0,"sawtooth"); buzz(12);
     if(pen){ G.t=Math.max(0,G.t-pen); delta(-pen); }
     inp.classList.remove("no"); void inp.offsetWidth; inp.classList.add("no");
     if(res.type==="repeat") setFb('<b>Already named '+esc(res.p.name)+'.</b>'+(pen?' −'+pen+'s.':''),"warn");
@@ -996,7 +1161,7 @@ function submit(raw){
 function cap(s){ return s.replace(/\b\w/g,function(c){ return c.toUpperCase(); }); }
 
 /* suggestions: whole league, never only this roster */
-var sugIdx=-1, sugItems=[];
+var sugIdx=-1, sugItems=[], sugMoved=false;
 function hideSug(){ $("g-sug").hidden=true; $("g-sug").innerHTML=""; sugItems=[]; sugIdx=-1; }
 function updateSug(){
   if(!G || G.over || !DIFF[G.diff].suggest){ hideSug(); return; }
@@ -1010,7 +1175,7 @@ function updateSug(){
   out.sort(function(a,b){ var ea=sq(a.k)===qs?0:1, eb=sq(b.k)===qs?0:1; return ea-eb || a.r-b.r; });
   sugItems=out.slice(0,6);
   if(!sugItems.length){ hideSug(); return; }
-  sugIdx=0;
+  sugIdx=0; sugMoved=false;
   var box=$("g-sug");
   box.innerHTML=sugItems.map(function(x,i){
     var img = (G.era==="current" && x.ref && CUR_IMGS[x.ref[0]]) ? CUR_IMGS[x.ref[0]][x.ref[1]] : "";
@@ -1021,13 +1186,15 @@ $("g-in").addEventListener("input",updateSug);
 $("g-in").addEventListener("keydown",function(e){
   if($("g-sug").hidden) return;
   var btns=$("g-sug").querySelectorAll("button");
-  if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); sugIdx=e.key==="ArrowDown"?Math.min(sugIdx+1,btns.length-1):Math.max(sugIdx-1,0); btns.forEach(function(b,i){ b.classList.toggle("on",i===sugIdx); }); }
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); sugMoved=true; sugIdx=e.key==="ArrowDown"?Math.min(sugIdx+1,btns.length-1):Math.max(sugIdx-1,0); btns.forEach(function(b,i){ b.classList.toggle("on",i===sugIdx); }); }
   else if(e.key==="Escape"){ hideSug(); }
 });
 $("g-sug").addEventListener("mousedown",function(e){ var b=e.target.closest("button"); if(!b) return; e.preventDefault(); var x=sugItems[+b.dataset.i]; hideSug(); submit(x.name); });
 $("g-form").addEventListener("submit",function(e){
   e.preventDefault();
   if(G && !G.over && G.started && DIFF[G.diff].faceHint && G.era==="current" && !$("g-in").value.trim()){ nextFace(!!G.face); return; }
+  if(!$("g-sug").hidden && !sugMoved && G && G.started){ var typed=resolve(G.pool,$("g-in").value,G.named);
+    if(typed && typed.type!=="miss" && typed.how!=="fuzzy"){ hideSug(); submit($("g-in").value); return; } }
   if(!$("g-sug").hidden && sugIdx>=0 && sugItems[sugIdx]){ var x=sugItems[sugIdx]; hideSug(); submit(x.name); return; }
   submit($("g-in").value);
 });
@@ -1052,11 +1219,12 @@ function confetti(n){
 var LAST=null;
 function endRun(reason){
   if(!G || G.over) return;
-  G.over=true; document.body.classList.remove("playing"); $("g-face").hidden=true; cancelAnimationFrame(G.raf); $("ov").hidden=true; hideSug(); document.body.classList.remove("low");
+  G.over=true; stopPull(); clearTimeout(tierUp._t); $("ov").className="overlay"; document.body.classList.remove("playing","hot"); $("g-face").hidden=true; cancelAnimationFrame(G.raf); $("ov").hidden=true; hideSug(); document.body.classList.remove("low");
   var n=G.list.length, ti=tierIdx(n), pct=fanPercentile(n,G.era,G.diff);
   var key=bestKey(G.era,G.diff,G.team.id), prev=BEST[key], isPB=!prev || n>prev.n;
   if(isPB && n>0){ BEST[key]={n:n, d:Date.now()}; store.set("best",BEST); }
-  if(G.attempts>0 || n>0) markPlayed(G.era,G.diff,G.team.id);
+  if(G.attempts>0 || n>0){ markPlayed(G.era,G.diff,G.team.id); markDay(); }
+  var fresh=collect(G.era,G.team.id,G.list);
   var skey=key, sb=SESSION[skey];
   if(n>0 && (!sb || n>sb.count || (n===sb.count && G.attempts<sb.attempts))) SESSION[skey]={team:G.team.id, era:G.era, diff:G.diff, count:n, attempts:Math.max(G.attempts,n)};
   if(G.daily && (G.attempts>0 || n>0)){ var dk="daily"; var dd=store.get(dk,{}); if(!dd[G.daily]){ dd[G.daily]={n:n}; store.set(dk,dd); } }
@@ -1064,8 +1232,13 @@ function endRun(reason){
 
   $("e-why").textContent = G.team.name+" · Final";
   $("e-team").textContent=(G.era==="current"?"Current":"All-Time")+" · "+(G.diff==="easy"?"Easy":"Hard")+(G.daily?" · Daily #"+G.daily:"");
-  $("e-count").textContent=n;
-  $("e-of").textContent=(n===1?"player":"players")+" named of "+G.pool.list.length.toLocaleString()+(LAST.pb && prev?" · new best":"");
+  countUp($("e-count"),n);
+  /* one line: the closest real target from here */
+  var up=ti<TIERS.length-1 ? TIERS[ti+1][0]-n : 0, back=prev && n<=prev.n ? prev.n+1-n : 0;
+  $("e-goal").textContent = LAST.pb && prev ? "New best. Old one was "+prev.n+"." : back && (!up || back<=up) ? back+" short of a new best" : up ? up+" more for "+TIERS[ti+1][1] : "";
+  var have=haveCount(G.era,G.team), tot=G.pool.list.length, was=Math.max(0,have-fresh);
+  $("e-col").innerHTML=(fresh?'<b>'+fresh+' new</b> for your collection. ':'')+esc(G.team.name)+' <b>'+have.toLocaleString()+'</b> of '+tot.toLocaleString()+' collected<div class="cbar"><i class="nu" style="--f:'+(have/tot)+'"></i><i style="--f:'+(was/tot)+'"></i></div>';
+  $("e-of").textContent=(n===1?"player":"players")+" named of "+G.pool.list.length.toLocaleString();
   $("e-tier").textContent = ti===5 ? "GOAT · a full 53" : TIERS[ti][1];
   $("e-pct").textContent=pctLabel(pct)+" of fans";
   $("e-pctmark").style.left=Math.max(1,Math.min(99,pct))+"%";
@@ -1099,11 +1272,21 @@ function endRun(reason){
   $("e-pos").innerHTML=posHTML(G.pool, G.list);
   var inFrame=false; try{ inFrame=window.self!==window.top; }catch(e){ inFrame=true; }
   $("e-save").hidden=inFrame;
-  show("s-end");
+  show("s-end"); endAt=performance.now();
+  if(LAST.pb && prev) fanfare(); else { tone(note(4),.3,.45,.65); tone(note(ti>=1?7:2),.45,.45,.75); }
   drawCard().then(function(url){ $("e-card").src=url; LAST.cardUrl=url; });
   if(n && ti>=3) confetti(40+ti*15);
 }
 
+var endAt=0;
+function countUp(el,n){
+  if(calm() || !n){ el.textContent=n; return; }
+  var t0=performance.now(), dur=Math.min(700,220+n*18), last=0;
+  el.textContent=0;
+  (function f(now){ var k=Math.min(1,Math.max(0,(now-t0)/dur)), v=Math.round(n*(1-Math.pow(1-k,2))); if(v!==last){ last=v; el.textContent=v; tone(240+v*9,.03,.16,0,"square"); } if(k<1 && !$("s-end").hidden) requestAnimationFrame(f); else el.textContent=n; })(t0);
+}
+/* Return on the result screen deals the next team, after a beat so a last guess can't trigger it */
+document.addEventListener("keydown",function(e){ if(e.key==="Enter" && !e.repeat && !$("s-end").hidden && performance.now()-endAt>1200 && (e.target===document.body || !e.target.closest("button,a,summary,input,select"))){ e.preventDefault(); $("e-again").click(); } });
 function redactName(text, p){
   var words=[p.name].concat(p.al||[]).join(" ").split(/\s+/).filter(function(w){ return w.replace(/[^A-Za-z]/g,"").length>=3; });
   words.sort(function(a,b){ return b.length-a.length; });
@@ -1157,7 +1340,7 @@ $("e-copy").onclick=function(){
 };
 $("e-save").onclick=function(){ if(!LAST||!LAST.cardUrl) return; var a=document.createElement("a"); a.href=LAST.cardUrl; a.download="the53-"+LAST.team.id+"-"+LAST.n+".png"; document.body.appendChild(a); a.click(); a.remove(); };
 $("e-hard").onclick=function(){ if(!LAST) return; state.diff="hard"; store.set("diff","hard"); startRun({team:LAST.team.id, era:LAST.era, diff:"hard"}); };
-$("e-again").onclick=function(){ if(!LAST) return; var id=randomOpen(LAST.era,LAST.diff,LAST.team.id); if(id) startRun({team:id, era:LAST.era, diff:LAST.diff}); else toast("You've played all 32 in this mode today. Try another mode."); };
+$("e-again").onclick=function(){ if(!LAST) return; var id=randomOpen(LAST.era,LAST.diff,LAST.team.id); if(id) startRun({team:id, era:LAST.era, diff:LAST.diff, roll:true}); else toast("You've played all 32 in this mode today. Try another mode."); };
 $("e-new").onclick=function(){ document.body.dataset.heat="0"; state.team=null; state.era=LAST.era; state.diff=LAST.diff; setEra(state.era); setDiff(state.diff); renderPicked(); show("s-setup"); };
 
 /* ---------- share card (1080 x 1350, works for feed posts, stories crop cleanly) ---------- */
@@ -1220,15 +1403,28 @@ var bview={era:"current",diff:"easy"};
 function renderBest(){
   ["current","alltime"].forEach(function(e){ $("b-"+e).setAttribute("aria-pressed",bview.era===e); });
   ["easy","hard"].forEach(function(d){ $("b-"+d).setAttribute("aria-pressed",bview.diff===d); });
-  var played=0,total=0, rows=TEAMS.map(function(t){ var b=BEST[bestKey(bview.era,bview.diff,t.id)]; if(b){ played++; total+=b.n; } return {t:t,b:b}; })
-    .sort(function(a,b){ return (b.b?b.b.n:-1)-(a.b?a.b.n:-1); });
-  $("b-sum").textContent = played ? played+" of 32 teams played · "+total+" players named across your best runs." : "No runs yet in this mode. Tap any team to play it.";
+  var era=bview.era;
+  if(era==="current") loadAllCurrentPhotos();
+  else if(!window.T53_ALL){ $("b-sum").textContent="Loading All-Time rosters…"; $("b-list").innerHTML=""; loadAllTime().then(function(){ if(bview.era==="alltime") renderBest(); },function(){ $("b-sum").textContent="All-Time rosters didn't load. Check your connection and try again."; }); return; }
+  var got=0, all=0, rows=TEAMS.map(function(t){ var h=haveCount(era,t), n=rawFor(t,era).length; got+=h; all+=n; return {t:t, h:h, n:n, b:BEST[bestKey(era,bview.diff,t.id)]}; })
+    .sort(function(a,b){ return b.h/b.n-a.h/a.n; });
+  $("b-sum").textContent = got ? got.toLocaleString()+" of "+all.toLocaleString()+" players collected. Name someone once and he's yours." : "Every player you name gets added to your collection. Pick a team to start.";
   $("b-list").innerHTML="";
   rows.forEach(function(r){
-    var b=document.createElement("button"); b.type="button"; b.className="bestrow";
-    b.innerHTML='<span class="mono" style="background:'+r.t.color+';color:'+r.t.ink+'">'+ABBR[r.t.id]+'</span><span class="nm">'+esc(r.t.city+" "+r.t.name)+'</span><span class="sc'+(r.b?'':' none')+'">'+(r.b?r.b.n:'Not played')+'</span>';
-    b.onclick=function(){ setEra(bview.era); setDiff(bview.diff); state.team=r.t.id; renderTeams(); renderPicked(); show("s-setup"); };
-    $("b-list").appendChild(b);
+    var wrap=document.createElement("div"), b=document.createElement("button"); b.type="button"; b.className="bestrow"; b.setAttribute("aria-expanded","false");
+    b.innerHTML='<span class="mono" style="background:'+r.t.color+';color:'+r.t.ink+'">'+ABBR[r.t.id]+'</span><span class="nm">'+esc(r.t.city+" "+r.t.name)+'<small>'+r.h.toLocaleString()+' of '+r.n.toLocaleString()+'</small></span><span class="sc'+(r.b?'':' none')+'">'+(r.b?'<span class="sr">Best run </span>'+r.b.n:'No runs')+'</span><span class="cbar"><i style="--f:'+(r.h/r.n)+'"></i></span>';
+    b.onclick=function(){
+      var open=wrap.querySelector(".teamopen"); if(open){ open.remove(); b.setAttribute("aria-expanded","false"); return; }
+      b.setAttribute("aria-expanded","true"); open=document.createElement("div"); open.className="teamopen";
+      var mine={}; collected(era,r.t.id).forEach(function(k){ mine[k]=1; });
+      var ids=CUR_IMGS[r.t.id]||[], list=getPool(r.t,era).list.filter(function(p){ return mine[p.keys[0]]; });
+      list.forEach(function(p){ if(era==="current" && ids[p.i]) p.img=ids[p.i]; });
+      open.innerHTML=(list.length?'<div class="chips">'+list.map(function(p){ return chipHTML(p,false,era==="current",era); }).join("")+'</div>':'<p class="sub">Nobody yet.</p>');
+      var go=document.createElement("button"), done=playedToday(era,bview.diff,r.t.id); go.type="button"; go.className="btn"; go.disabled=done; go.textContent=done?"Played today":"Play the "+r.t.name;
+      go.onclick=function(){ state.era=era; state.diff=bview.diff; store.set("era",era); store.set("diff",bview.diff); startRun({team:r.t.id, era:era, diff:bview.diff}); };
+      open.appendChild(go); wrap.appendChild(open);
+    };
+    wrap.appendChild(b); $("b-list").appendChild(wrap);
   });
 }
 ["current","alltime"].forEach(function(e){ $("b-"+e).onclick=function(){ bview.era=e; renderBest(); }; });
@@ -1241,7 +1437,16 @@ $("nav-home").onclick=goHome;
 $("nav-best").onclick=function(){ if(G && !G.over) return; bview.era=state.era; bview.diff=state.diff; renderBest(); show("s-best"); };
 $("nav-how").onclick=function(){ if(G && !G.over) return; goSetup(); $("rulebox").scrollIntoView({block:"start"}); };
 $("h-play").onclick=goSetup;
+$("h-stat").onclick=function(){ $("nav-best").click(); };
+$("g-snd").onclick=function(){ SND.on=!SND.on; store.set("sound",SND.on); this.setAttribute("aria-pressed",SND.on); if(SND.on){ wakeSound(); tone(note(4),.12,.5,.05); } if(G && !G.over) $("g-in").focus(); };
+$("g-snd").setAttribute("aria-pressed",SND.on);
+function renderStat(){
+  var days=dayStreak(), n=0; Object.keys(COL.current||{}).forEach(function(k){ n+=COL.current[k].length; }); Object.keys(COL.alltime||{}).forEach(function(k){ n+=COL.alltime[k].length; });
+  $("h-stat").hidden=!n;
+  $("h-stat").innerHTML='<b>'+n.toLocaleString()+'</b> player'+(n===1?'':'s')+' collected'+(days>1?' · <b>'+days+'</b> days in a row':'');
+}
 function renderDailyBtn(){
+  renderStat();
   var n=dayNumber(), d=dailySetup(n), done=store.get("daily",{})[n], t=teamById(d.team);
   $("h-daily").textContent = done ? "Daily #"+n+" · you named "+done.n+" · new one tomorrow" : "Daily #"+n+" · "+t.name;
   $("h-daily").disabled=!!done;
